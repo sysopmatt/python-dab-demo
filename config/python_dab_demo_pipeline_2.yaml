@@ -1,0 +1,15 @@
+# Daily reporting pipeline
+# Job name is derived from the filename. Add a new YAML file to create another job.
+
+tasks:
+  - name: extract_metrics
+    notebook: src/sample_task.py
+    description: Extract key business metrics from gold tables
+
+  - name: generate_reports
+    notebook: src/sample_task.py
+    description: Build daily summary reports
+
+  - name: distribute_reports
+    notebook: src/sample_task.py
+    description: Email reports to stakeholders

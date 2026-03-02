@@ -1,0 +1,18 @@
+bundle:
+  name: python-dab-demo
+
+python:
+  venv_path: .venv
+  resources:
+    - resources.jobs:load_resources
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+  stage:
+    mode: development
+
+  prod:
+    mode: production

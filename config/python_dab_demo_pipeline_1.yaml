@@ -1,0 +1,24 @@
+# Pipeline task definitions
+# Edit this file to add/remove/reorder tasks — Python DABs picks up changes at deploy time.
+# Job name is derived from the filename. Add a new YAML file to create another job.
+
+tasks:
+  - name: ingest_raw_data
+    notebook: src/sample_task.py
+    description: Ingest raw data from source systems into bronze layer
+
+  - name: transform_silver
+    notebook: src/sample_task.py
+    description: Clean and transform bronze data into silver layer
+
+  - name: aggregate_gold
+    notebook: src/sample_task.py
+    description: Aggregate silver data into gold-layer business metrics
+
+  - name: update_dashboard
+    notebook: src/sample_task.py
+    description: Refresh downstream dashboards with latest gold data
+
+  - name: send_notifications
+    notebook: src/sample_task.py
+    description: Send pipeline completion notifications
